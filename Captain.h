@@ -5,3 +5,37 @@ Zyad Mohamed Radwan 78250109
 Seif Mohamed Hassan 78250121
 Adam Sameh Saeed 78250035
 */
+
+#ifndef CAPTAIN_H
+#define CAPTAIN_H
+
+class Captain : public Player
+{
+
+private:
+
+    int bookingsMade;
+
+
+public:
+
+    
+    Captain();
+    Captain(const Player& p);
+
+ 
+ //* functions should be overrid!!! 
+ 
+    void displayInfo() const;
+    string getRole() const;
+    bool canBookPitch() const; 
+
+    
+    void addBookingMade();
+
+    
+    int getBookingsMade() const; //! 
+
+};
+
+#endif 
