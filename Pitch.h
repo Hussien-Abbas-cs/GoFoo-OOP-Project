@@ -5,3 +5,22 @@ Zyad Mohamed Radwan 78250109
 Seif Mohamed Hassan 78250121
 Adam Sameh Saeed 78250035
 */
+#ifndef PITCH_H
+#define PITCH_H
+#include<iostream>
+#include<string>
+class Pitch
+{
+private:
+ int pitchId;
+string pitchName;
+string pitchArea;
+PitchSize pitchsize;//from enum
+double pricePerHour;   
+public:
+Pitch();
+Pitch(int name,string area,PitchSize size,double price);
+void displayPitch() const;
+
+};
+#endif
