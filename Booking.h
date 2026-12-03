@@ -8,6 +8,8 @@ Adam Sameh Saeed 78250035
 #ifndef BOOKING_H
 #define BOOKING_H
 #include<iostream>
+#include "TimeSlot.h"
+#include "Enums.h"
 class Booking
 {
 
@@ -22,7 +24,7 @@ private:
 
 public:
 Booking();
-Booking(int id,Team* team,Pitch* pitch,TimeSlot slot);//this pointer for team,pitch,slot 
+Booking(int id,Team* team,Pitch* pitch,TimeSlot slot);//this pointer for team,pitch,slot
 double calculateTotalCost() const;
 double calculateCostPerPlayer() const;
 void cancel();
@@ -37,4 +39,4 @@ TimeSlot getSlot() const;
 BookingStatus getStatus() const;
 
 };
-#endif 
+#endif

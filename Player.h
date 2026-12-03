@@ -9,6 +9,7 @@ Adam Sameh Saeed 78250035
 #define PLAYER_H
 #include <iostream>
 #include <string>
+#include "Enums.h"
 
 class Team;
 

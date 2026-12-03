@@ -9,6 +9,7 @@ Adam Sameh Saeed 78250035
 #define PITCH_H
 #include<iostream>
 #include<string>
+#include "Enums.h"
 class Pitch
 {
 private:
@@ -16,7 +17,7 @@ private:
 string pitchName;
 string pitchArea;
 PitchSize pitchsize;//from enum
-double pricePerHour;   
+double pricePerHour;
 public:
 Pitch();
 Pitch(int name,string area,PitchSize size,double price);
