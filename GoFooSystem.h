@@ -9,6 +9,7 @@ Adam Sameh Saeed 78250035
 #define GOFOOSYSTEM_H
 
 #include <string>
+#include "Enums.h"
 #include "TimeSlot.h"
 
 class Player;
@@ -35,23 +36,23 @@ private:
     int bookingCapacity;
     // Id Counters
     int nextPlayerId;
-    int nextPicthId;
+    int nextPitchId;
     int nextTeamId;
     int nextBookingId;
 
 public:
     // Constructors
     GoFooSystem();
-    GoFooSystem(int playerCapacity,int pitchCapacity,int teamCapacity,int bookingCapacity);
+    GoFooSystem(int playercap,int pitchcap,int teamcap,int bookingcap);
     // Destructor
     ~GoFooSystem();
     // Find Functions
     Player* findPlayer(int playerId)const;
-    Pitch* findPitch()(int pitchId)const;
+    Pitch* findPitch(int pitchId)const;
     Team* findTeam(int teamId)const;
     Booking* findBooking(int bookingId)const;
-    // Player Funtions
-    Player* registerPlayer(const std::string& name,const std::string& area,PlayerPosition position, bool isCaptian);
+    // Player Functions
+    Player* registerPlayer(const std::string& name,const std::string& area,PlayerPosition position, bool isCaptain);
     // Team Functions
     Team* createTeam(int captainId, const std::string& teamName);
     bool joinTeam(int playerId, int teamId);
@@ -60,12 +61,12 @@ public:
     Booking* bookHour(int captainId,int pitchId,const TimeSlot&slot);
     bool cancelBooking(int captainId,int bookingId);
     // Availability
-    bool isSlotAvailable(int pitchId,const TimeSlot&slot)const;
+    bool isSlotAvailable(const Pitch* pitch,const TimeSlot&slot)const;
     // Display Functions
     void viewPitches() const;
-    void viewAllTeam() const;
-    void viewBooking() const;
-    void displayAllUsers() const;
+    void viewAllTeams() const;
+    void viewBookings() const;
+    void displayAllUsers(const User*) const;
 
 };
 #endif
