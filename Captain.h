@@ -8,6 +8,7 @@ Adam Sameh Saeed 78250035
 
 #ifndef CAPTAIN_H
 #define CAPTAIN_H
+#include"Player.h"
 
 class Captain : public Player
 {
@@ -27,7 +28,7 @@ public:
  //* functions should be overrid!!! 
  
     void displayInfo() const;
-    string getRole() const;
+    std::string getRole() const;
     bool canBookPitch() const; 
 
     

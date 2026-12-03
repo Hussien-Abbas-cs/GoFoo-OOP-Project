@@ -10,6 +10,8 @@ Adam Sameh Saeed 78250035
 #include<iostream>
 #include "TimeSlot.h"
 #include "Enums.h"
+class Team;
+class Pitch;
 class Booking
 {
 

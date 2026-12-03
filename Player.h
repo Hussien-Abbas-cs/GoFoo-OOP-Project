@@ -10,6 +10,7 @@ Adam Sameh Saeed 78250035
 #include <iostream>
 #include <string>
 #include "Enums.h"
+#include"User.h"
 
 class Team;
 
@@ -22,12 +23,12 @@ private:
 
 public:
     Player();
-    Player(int userId,const string& name,const string& area,
+    Player(int userId,const std::string& name,const std::string& area,
            PlayerPosition position);
 // override methods
 
     void displayInfo() const;//overrid
-   string getRole() const;//overrid
+   std::string getRole() const;//overrid
 
     bool hasTeam() const;
     void joinTeam(Team* team);

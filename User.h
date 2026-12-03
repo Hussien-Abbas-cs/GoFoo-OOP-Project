@@ -19,7 +19,7 @@ std::string area;
 static int totalUsers;
 public:
  User();
- User(int userId, const string& name, const string& area);
+ User(int userId, const std::string& name, const std::string& area);
  //polymerfizm
 virtual ~User();
 virtual void displayInfo() const = 0;

@@ -14,13 +14,13 @@ class Pitch
 {
 private:
  int pitchId;
-string pitchName;
-string pitchArea;
+std::string pitchName;
+std::string pitchArea;
 PitchSize pitchsize;//from enum
 double pricePerHour;
 public:
 Pitch();
-Pitch(int name,string area,PitchSize size,double price);
+Pitch(int name,std::string area,PitchSize size,double price);
 void displayPitch() const;
 
 };
