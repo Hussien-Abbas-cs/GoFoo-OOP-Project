@@ -44,6 +44,7 @@ public:
 
     void setPosition(PlayerPosition position);
     void setCurrentTeam(Team* team);
+    void setMatchesBooked(int matchesBooked);
 };
 
 #endif
