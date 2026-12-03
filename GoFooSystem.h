@@ -11,6 +11,7 @@ Adam Sameh Saeed 78250035
 #include <string>
 #include "Enums.h"
 #include "TimeSlot.h"
+#include "User.h"
 
 class Player;
 class Pitch;
