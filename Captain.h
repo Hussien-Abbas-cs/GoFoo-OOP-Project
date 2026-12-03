@@ -23,6 +23,7 @@ public:
     
     Captain();
     Captain(const Player& p);
+    Captain(int bookingMade);
 
  
  //* functions should be overrid!!! 

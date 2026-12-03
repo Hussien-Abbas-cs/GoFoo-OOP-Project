@@ -5,3 +5,54 @@ Zyad Mohamed Radwan 78250109
 Seif Mohamed Hassan 78250121
 Adam Sameh Saeed 78250035
 */
+
+#include "Captain.h"
+#include <iostream>
+#include <string>
+
+/*
+ This file contains the implementation of the Captain class,
+ which is derived from the Player class.
+ it represents a captain in a sports team. 
+*/
+
+Captain::Captain() : Player(), bookingsMade(0)
+{
+}
+
+Captain::Captain(const Player& p) : Player(p), bookingsMade(0){}
+
+Captain::Captain(int bookingMade): bookingsMade(bookingMade){}
+
+
+// Prints the Player information, then the Captain-specific information.
+void Captain::displayInfo() const
+{
+    Player::displayInfo();   
+    std::cout << "   Role: " << getRole()
+              << " | Bookings made: " << bookingsMade << std::endl;
+}
+
+// returns the role name of this class.
+std::string Captain::getRole() const
+{
+    return "Captain";
+}
+
+// only a Captain may book a pitch.
+bool Captain::canBookPitch() const
+{
+    return true;
+}
+
+// Increases the number of bookings made by this captain by one.
+void Captain::addBookingMade()
+{
+    bookingsMade++;
+}
+
+
+int Captain::getBookingsMade() const
+{
+    return bookingsMade;
+}
