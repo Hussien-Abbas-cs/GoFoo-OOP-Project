@@ -22,6 +22,7 @@ public:
 Pitch();
 Pitch(int name,std::string area,PitchSize size,double price);
 void displayPitch() const;
-
+std::string getName();
+double getPricePerHour();
 };
 #endif
