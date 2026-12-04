@@ -13,22 +13,20 @@ Adam Sameh Saeed 78250035
 /*
  This file contains the implementation of the Captain class,
  which is derived from the Player class.
- it represents a captain in a sports team. 
+ it represents a captain in a sports team.
 */
 
-Captain::Captain() : Player(), bookingsMade(0)
-{
-}
-
-Captain::Captain(const Player& p) : Player(p), bookingsMade(0){}
-
-Captain::Captain(int bookingMade): bookingsMade(bookingMade){}
-
+// default
+Captain::Captain() : Player(), bookingsMade(0) {}
+// converting
+Captain::Captain(const Player &p) : Player(p), bookingsMade(0) {}
+// parameterized
+Captain::Captain(int userId, const std::string &name, const std::string &area, PlayerPosition position, int bookingsMade) : Player(userId, name, area, position), bookingsMade(bookingsMade) {}
 
 // Prints the Player information, then the Captain-specific information.
 void Captain::displayInfo() const
 {
-    Player::displayInfo();   
+    Player::displayInfo();
     std::cout << "   Role: " << getRole()
               << " | Bookings made: " << bookingsMade << std::endl;
 }
@@ -50,7 +48,6 @@ void Captain::addBookingMade()
 {
     bookingsMade++;
 }
-
 
 int Captain::getBookingsMade() const
 {
