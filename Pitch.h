@@ -7,22 +7,23 @@ Adam Sameh Saeed 78250035
 */
 #ifndef PITCH_H
 #define PITCH_H
-#include<iostream>
-#include<string>
+#include <iostream>
+#include <string>
 #include "Enums.h"
 class Pitch
 {
 private:
- int pitchId;
-std::string pitchName;
-std::string pitchArea;
-PitchSize pitchsize;//from enum
-double pricePerHour;
+    int pitchId;
+    std::string pitchName;
+    std::string pitchArea;
+    PitchSize pitchsize; // from enum
+    double pricePerHour;
+
 public:
-Pitch();
-Pitch(int name,std::string area,PitchSize size,double price);
-void displayPitch() const;
-std::string getName();
-double getPricePerHour();
+    Pitch();
+    Pitch(int id, std::string name, std::string area, PitchSize size, double price);
+    void displayPitch() const;
+    std::string getName();
+    double getPricePerHour();
 };
 #endif

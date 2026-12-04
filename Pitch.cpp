@@ -13,20 +13,21 @@ It provides methods to display pitch information and retrieve specific attribute
 
 #include "Pitch.h"
 #include <iomanip>
-#include"Enums.h"
+#include "Enums.h"
 
 Pitch::Pitch()
 {
     pitchId = 0;
     pitchName = "";
     pitchArea = "";
-    pitchsize = PitchSize::FIVE; 
+    pitchsize = PitchSize::FIVE;
     pricePerHour = 0.0;
 }
 
-Pitch::Pitch(int name, std::string area, PitchSize size, double price)
+Pitch::Pitch(int id, std::string name, std::string area, PitchSize size, double price)
 {
-    pitchId = name;
+    pitchId = id;
+    pitchName = name;
     pitchArea = area;
     pitchsize = size;
     pricePerHour = price;
@@ -35,11 +36,10 @@ Pitch::Pitch(int name, std::string area, PitchSize size, double price)
 // prints one line describing the pitch.
 void Pitch::displayPitch() const
 {
-std::cout << pitchId << " | " << pitchName << " | " << pitchArea << " | ";
- std::cout<<pitchSizeToString(pitchsize);
- std::cout << " | " << std::fixed << std::setprecision(2) << pricePerHour << " EGP/hour." << std::endl;
+    std::cout << pitchId << " | " << pitchName << " | " << pitchArea << " | ";
+    std::cout << pitchSizeToString(pitchsize);
+    std::cout << " | " << std::fixed << std::setprecision(2) << pricePerHour << " EGP/hour." << std::endl;
 }
-
 
 std::string Pitch::getName()
 {
