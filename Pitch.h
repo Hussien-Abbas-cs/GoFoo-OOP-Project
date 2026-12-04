@@ -16,14 +16,14 @@ private:
     int pitchId;
     std::string pitchName;
     std::string pitchArea;
-    PitchSize pitchsize; // from enum
+    PitchSize pitchSize; // from enum
     double pricePerHour;
 
 public:
     Pitch();
     Pitch(int id, std::string name, std::string area, PitchSize size, double price);
     void displayPitch() const;
-    std::string getName();
-    double getPricePerHour();
+    std::string getName() const;
+    double getPricePerHour() const;
 };
 #endif
