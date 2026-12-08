@@ -34,9 +34,6 @@
 *.lib
 
 # Executables
-*.exe
-*.out
-*.app
 
 # Build directories
 [Bb]uild/
