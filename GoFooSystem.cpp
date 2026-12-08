@@ -175,8 +175,7 @@ Player* GoFooSystem::registerPlayer(const std::string& name, const std::string& 
     return newPlayer;
 }
 
-// creates a team for a captain who does not already have one (R1, R3).
-// Uses dynamic_cast exactly once here to confirm the user is really a Captain.
+// methode that checks if the player is a captain, if he has a team, and if the team size is valid, then creates a new team and adds it to the system.
 Team* GoFooSystem::createTeam(int captainId, const std::string& teamName, int maxSize)
 {
     Player* foundPlayer = findPlayer(captainId);
@@ -214,16 +213,13 @@ Team* GoFooSystem::createTeam(int captainId, const std::string& teamName, int ma
     int newId = nextTeamId++;
     Team* newTeam = new Team(newId, teamName, foundCaptain, maxSize);
 
-    // keep the captain's own currentTeam pointer in sync, in case Team's
-    // constructor only updates its own members array and not the captain
-    // object itself
     foundCaptain->joinTeam(newTeam);
 
     team[teamCount++] = newTeam;
     return newTeam;
 }
 
-// a player without a team joins an existing team that still has room (R1, R2)
+// method that checks if the player and team exist, if the player is already in a team, and if the team is full, then adds the player to the team.
 bool GoFooSystem::joinTeam(int playerId, int teamId)
 {
     Player* foundPlayer = findPlayer(playerId);
@@ -247,12 +243,12 @@ bool GoFooSystem::joinTeam(int playerId, int teamId)
         return false;
     }
 
-    // Team::operator+= calls addMember() and, on success, player->joinTeam(this)
+    
     *foundTeam += foundPlayer;
     return true;
 }
 
-// a non-captain member leaves his current team (R5: the captain cannot leave)
+// method that checks if the player exists, if the player is in a team, and if the player is the captain of the team, then removes the player from the team.
 bool GoFooSystem::leaveTeam(int playerId)
 {
     Player* foundPlayer = findPlayer(playerId);
@@ -270,19 +266,19 @@ bool GoFooSystem::leaveTeam(int playerId)
 
     Team* currentTeam = foundPlayer->getCurrentTeam();
 
-    // R5: compare against the team's captain pointer before trying to remove
+
     if (currentTeam->getCaptain() == dynamic_cast<Captain*>(foundPlayer))
     {
         std::cout << "The captain cannot leave his own team." << std::endl;
         return false;
     }
 
-    // Team::operator-= calls removeMember() and, on success, player->leaveTeam()
+    
     *currentTeam -= foundPlayer;
     return true;
 }
 
-// a captain books one hour on a pitch for his team (R4, R6, R7, R8)
+// method that checks if the player is a captain, if he has a team, and if the team size is valid, then creates a new booking and adds it to the system.
 Booking* GoFooSystem::bookHour(int captainId, int pitchId, const TimeSlot& slot)
 {
     Player* foundPlayer = findPlayer(captainId);
@@ -292,8 +288,6 @@ Booking* GoFooSystem::bookHour(int captainId, int pitchId, const TimeSlot& slot)
         return nullptr;
     }
 
-    // R4: only a captain (canBookPitch() == true) may book, and only for
-    // the team he actually captains
     if (!foundPlayer->canBookPitch())
     {
         std::cout << "Only a captain can book a pitch." << std::endl;
@@ -308,7 +302,6 @@ Booking* GoFooSystem::bookHour(int captainId, int pitchId, const TimeSlot& slot)
         return nullptr;
     }
 
-    // R6: minimum 2 members to book
     if (myTeam->getMemberCount() < 2)
     {
         std::cout << "The team needs at least 2 members to book a pitch." << std::endl;
@@ -322,14 +315,13 @@ Booking* GoFooSystem::bookHour(int captainId, int pitchId, const TimeSlot& slot)
         return nullptr;
     }
 
-    // R7: valid weekday and hour
     if (!slot.isValid())
     {
         std::cout << "Invalid day or hour for the time slot." << std::endl;
         return nullptr;
     }
 
-    // R8: no double booking of the same pitch at the same slot
+    
     if (!isSlotAvailable(foundPitch, slot))
     {
         std::cout << "This pitch is already booked for that time slot." << std::endl;
@@ -346,7 +338,7 @@ Booking* GoFooSystem::bookHour(int captainId, int pitchId, const TimeSlot& slot)
     Booking* newBooking = new Booking(newId, myTeam, foundPitch, slot);
     booking[bookingCount++] = newBooking;
 
-    // controller coordinates the related-object updates exactly once (A2 rule 7)
+    
     myCaptain->addBookingMade();
     myCaptain->addMatch();
 
@@ -354,7 +346,7 @@ Booking* GoFooSystem::bookHour(int captainId, int pitchId, const TimeSlot& slot)
     return newBooking;
 }
 
-// a captain cancels one of his team's confirmed bookings (R10)
+// method that checks if the player is a captain, if he has a team, and if the booking exists and belongs to his team, then cancels the booking.
 bool GoFooSystem::cancelBooking(int captainId, int bookingId)
 {
     Player* foundPlayer = findPlayer(captainId);
@@ -394,15 +386,12 @@ bool GoFooSystem::cancelBooking(int captainId, int bookingId)
     return true;
 }
 
-// a pitch/slot pair is available if no CONFIRMED booking already uses it;
-// a cancelled booking frees the slot (R8)
+// method that checks if the pitch is already booked for the given time slot by iterating through all bookings and checking if any confirmed booking matches the pitch and time slot.
 bool GoFooSystem::isSlotAvailable(const Pitch* pitchPtr, const TimeSlot& slot) const
 {
     for (int i = 0; i < bookingCount; i++)
     {
-        if (booking[i]->getStatus() == BookingStatus::CONFIRMED &&
-            booking[i]->getPitch() == pitchPtr &&
-            booking[i]->getSlot() == slot)
+        if (booking[i]->getStatus() == BookingStatus::CONFIRMED && booking[i]->getPitch() == pitchPtr &&booking[i]->getSlot() == slot)
         {
             return false;
         }
@@ -410,7 +399,7 @@ bool GoFooSystem::isSlotAvailable(const Pitch* pitchPtr, const TimeSlot& slot) c
     return true;
 }
 
-// prints every pitch using Pitch::displayPitch()
+// method that iterates through all pitches and calls their displayPitch() method to print their information.
 void GoFooSystem::viewPitches() const
 {
     for (int i = 0; i < pitchCount; i++)
@@ -419,7 +408,7 @@ void GoFooSystem::viewPitches() const
     }
 }
 
-// prints every team using Team's friend operator<<
+// method that iterates through all teams and uses the overloaded operator<< to print their information.
 void GoFooSystem::viewAllTeams() const
 {
     for (int i = 0; i < teamCount; i++)
@@ -437,12 +426,7 @@ void GoFooSystem::viewBookings() const
     }
 }
 
-// this is the single polymorphism "hook" required by the spec: it takes a
-// const User* (so it can receive a Player* or Captain* through slicing-free
-// pointer polymorphism) and calls displayInfo() through that base pointer.
-// The actual loop over all players (menu option 10, "View All Players") is
-// meant to call this once per player, e.g. from main.cpp:
-//   for each player found via findPlayer(id): system.displayAllUsers(thatPlayer);
+// method that checks if the user pointer is not null, then calls the displayInfo() method of the User object to print its information.
 void GoFooSystem::displayAllUsers(const User* user) const
 {
     if (user == nullptr)
