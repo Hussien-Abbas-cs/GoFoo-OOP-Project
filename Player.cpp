@@ -16,10 +16,10 @@ this file contains the implementation of the Player class, which represents a fo
 #include "Enums.h"
 
 Player::Player()
-    : User(), position(PlayerPosition::GOALKEEPER), currentTeam(nullptr), matchesBooked(0) {}
+    : User(), position(PlayerPosition::GOALKEEPER), currentTeam(nullptr), matchesBooked(0) {totalUsers++;}
 
 Player::Player(int userId, const std::string& name, const std::string& area, PlayerPosition position)
-    : User(userId, name, area), position(position), currentTeam(nullptr), matchesBooked(0) {}
+    : User(userId, name, area), position(position), currentTeam(nullptr), matchesBooked(0) {totalUsers++;}
 // a displayinfo method that print the userid , name , area , role , position and the team name or "No team".
 void Player::displayInfo() const
 {
