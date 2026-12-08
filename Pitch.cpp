@@ -50,3 +50,7 @@ double Pitch::getPricePerHour() const
 {
     return pricePerHour;
 }
+int Pitch::getPitchId()const
+{
+    return pitchId;
+}

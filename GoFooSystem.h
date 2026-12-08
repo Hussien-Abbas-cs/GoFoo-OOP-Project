@@ -55,7 +55,7 @@ public:
     // Player Functions
     Player* registerPlayer(const std::string& name,const std::string& area,PlayerPosition position, bool isCaptain);
     // Team Functions
-    Team* createTeam(int captainId, const std::string& teamName);
+    Team* createTeam(int captainId, const std::string& teamName,int maxSize);
     bool joinTeam(int playerId, int teamId);
     bool leaveTeam(int playerId);
     // Booking Functions

@@ -25,5 +25,6 @@ public:
     void displayPitch() const;
     std::string getName() const;
     double getPricePerHour() const;
+    int getPitchId()const;
 };
 #endif
