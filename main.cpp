@@ -25,8 +25,7 @@ using namespace std;
 
 int main()
 {
-    GoFooSystem goFoo;         
-    int registeredCount = 0;    
+    GoFooSystem goFoo;
     int choice = 0;
 
     do
@@ -48,7 +47,7 @@ int main()
 
         if (!(cin >> choice))
         {
-            if (cin.eof())      // input closed: leave instead of looping forever
+            if (cin.eof()) // input closed: leave instead of looping forever
                 break;
             cin.clear();
             cin.ignore(10000, '\n');
@@ -68,16 +67,25 @@ int main()
 
             cout << "Name: ";
             getline(cin, name);
-            if (name.empty()) { cout << "Invalid input: name cannot be empty." << endl; break; }
+            if (name.empty())
+            {
+                cout << "Invalid input: name cannot be empty." << endl;
+                break;
+            }
 
             cout << "Area: ";
             getline(cin, area);
-            if (area.empty()) { cout << "Invalid input: area cannot be empty." << endl; break; }
+            if (area.empty())
+            {
+                cout << "Invalid input: area cannot be empty." << endl;
+                break;
+            }
 
             cout << "Position (1=Goalkeeper, 2=Defender, 3=Midfielder, 4=Forward): ";
             if (!(cin >> posChoice))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -91,7 +99,8 @@ int main()
             cout << "Type (1=Player, 2=Captain): ";
             if (!(cin >> typeChoice))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -103,10 +112,9 @@ int main()
             }
 
             bool isCaptain = (typeChoice == 2);
-            Player* p = goFoo.registerPlayer(name, area, stringToPosition(to_string(posChoice)), isCaptain);
+            Player *p = goFoo.registerPlayer(name, area, stringToPosition(to_string(posChoice)), isCaptain);
             if (p != nullptr)
             {
-                registeredCount++;
                 cout << (isCaptain ? "Captain" : "Player")
                      << " registered successfully. ID: " << p->getUserId() << endl;
             }
@@ -121,7 +129,8 @@ int main()
             cout << "Captain ID: ";
             if (!(cin >> captainId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -129,18 +138,23 @@ int main()
 
             cout << "Team name: ";
             getline(cin, teamName);
-            if (teamName.empty()) { cout << "Invalid input: team name cannot be empty." << endl; break; }
+            if (teamName.empty())
+            {
+                cout << "Invalid input: team name cannot be empty." << endl;
+                break;
+            }
 
             cout << "Max team size (5-11): ";
             if (!(cin >> maxSize))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
             cin.ignore(10000, '\n');
 
-            Team* t = goFoo.createTeam(captainId, teamName, maxSize);
+            Team *t = goFoo.createTeam(captainId, teamName, maxSize);
             if (t != nullptr)
                 cout << "Team created successfully. Team ID: " << t->getTeamId() << endl;
             break;
@@ -153,7 +167,8 @@ int main()
             cout << "Player ID: ";
             if (!(cin >> playerId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -162,7 +177,8 @@ int main()
             cout << "Team ID: ";
             if (!(cin >> teamId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -180,7 +196,8 @@ int main()
             cout << "Player ID: ";
             if (!(cin >> playerId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -198,7 +215,8 @@ int main()
             cout << "Captain ID: ";
             if (!(cin >> captainId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -207,7 +225,8 @@ int main()
             cout << "Pitch ID: ";
             if (!(cin >> pitchId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -216,7 +235,8 @@ int main()
             cout << "Day (1=Saturday, 2=Sunday, 3=Monday, 4=Tuesday, 5=Wednesday, 6=Thursday, 7=Friday): ";
             if (!(cin >> dayChoice))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -230,7 +250,8 @@ int main()
             cout << "Hour (8-23): ";
             if (!(cin >> hour))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -239,7 +260,7 @@ int main()
             TimeSlot slot(stringToWeekday(to_string(dayChoice)), hour);
 
             // bookHour checks R4, R6, R7, R8 and prints the booking on success
-            Booking* b = goFoo.bookHour(captainId, pitchId, slot);
+            Booking *b = goFoo.bookHour(captainId, pitchId, slot);
             if (b != nullptr)
                 cout << "Booking confirmed. Booking ID: " << b->getBookingId() << endl;
             break;
@@ -252,7 +273,8 @@ int main()
             cout << "Captain ID: ";
             if (!(cin >> captainId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -261,7 +283,8 @@ int main()
             cout << "Booking ID: ";
             if (!(cin >> bookingId))
             {
-                cin.clear(); cin.ignore(10000, '\n');
+                cin.clear();
+                cin.ignore(10000, '\n');
                 cout << "Invalid input: please enter a number." << endl;
                 break;
             }
@@ -285,14 +308,14 @@ int main()
             break;
 
         case 10: // View All Players, through const User* pointers (polymorphism)
-            if (registeredCount == 0)
+            if (User::getTotalUsers == 0)
             {
                 cout << "No players registered yet." << endl;
                 break;
             }
-            for (int id = 1; id <= registeredCount; id++)
+            for (int id = 1; id <= User::getTotalUsers(); id++)
             {
-                const User* user = goFoo.findPlayer(id);
+                const User *user = goFoo.findPlayer(id);
                 goFoo.displayAllUsers(user);
             }
             break;

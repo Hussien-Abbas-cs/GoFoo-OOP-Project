@@ -6,12 +6,11 @@ Seif Mohamed Hassan 78250121
 Adam Sameh Saeed 78250035
 */
 
-//this file contains the implementation of the User class, which is an abstract base class for different types of users in the GoFooSystem.
+// this file contains the implementation of the User class, which is an abstract base class for different types of users in the GoFooSystem.
 
 #include "User.h"
 
 int User::totalUsers = 0;
-
 
 User::User()
 {
@@ -21,8 +20,7 @@ User::User()
     totalUsers++;
 }
 
-
-User::User(int userId, const std::string& name, const std::string& area)
+User::User(int userId, const std::string &name, const std::string &area)
 {
     this->userId = userId;
     this->name = name;
@@ -30,11 +28,9 @@ User::User(int userId, const std::string& name, const std::string& area)
     totalUsers++;
 }
 
-
 User::~User()
 {
 }
-
 
 int User::getUserId() const
 {
@@ -50,7 +46,6 @@ std::string User::getArea() const
 {
     return area;
 }
-
 
 int User::getTotalUsers()
 {

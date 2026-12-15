@@ -16,12 +16,11 @@ Adam Sameh Saeed 78250035
  it represents a captain in a sports team.
 */
 
+Captain::Captain() : Player(), bookingsMade(0) {}
 
-Captain::Captain() : Player(), bookingsMade(0) {totalUsers++;}
+Captain::Captain(const Player &p) : Player(p), bookingsMade(0) {}
 
-Captain::Captain(const Player &p) : Player(p), bookingsMade(0) {totalUsers++;}
-
-Captain::Captain(int userId, const std::string &name, const std::string &area, PlayerPosition position, int bookingsMade) : Player(userId, name, area, position), bookingsMade(bookingsMade) {totalUsers++;}
+Captain::Captain(int userId, const std::string &name, const std::string &area, PlayerPosition position, int bookingsMade) : Player(userId, name, area, position), bookingsMade(bookingsMade) {}
 
 // Prints the Player information, then the Captain-specific information.
 void Captain::displayInfo() const
