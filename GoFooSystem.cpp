@@ -5,6 +5,7 @@ Zyad Mohamed Radwan 78250109
 Seif Mohamed Hassan 78250121
 Adam Sameh Saeed 78250035
 */
+/*the system that manages all the objects in the game , provides the main interface for interacting with them */
 #include "GoFooSystem.h"
 #include "Player.h"
 #include "Captain.h"
