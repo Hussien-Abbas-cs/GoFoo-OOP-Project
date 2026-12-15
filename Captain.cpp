@@ -16,11 +16,11 @@ Adam Sameh Saeed 78250035
  it represents a captain in a sports team.
 */
 
-// default
+
 Captain::Captain() : Player(), bookingsMade(0) {totalUsers++;}
-// converting
+
 Captain::Captain(const Player &p) : Player(p), bookingsMade(0) {totalUsers++;}
-// parameterized
+
 Captain::Captain(int userId, const std::string &name, const std::string &area, PlayerPosition position, int bookingsMade) : Player(userId, name, area, position), bookingsMade(bookingsMade) {totalUsers++;}
 
 // Prints the Player information, then the Captain-specific information.
