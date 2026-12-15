@@ -16,7 +16,7 @@ private:
     int pitchId;
     std::string pitchName;
     std::string pitchArea;
-    PitchSize pitchSize; // from enum
+    PitchSize pitchSize; 
     double pricePerHour;
 
 public:

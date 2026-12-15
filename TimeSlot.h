@@ -12,19 +12,19 @@ Adam Sameh Saeed 78250035
 #include "Enums.h"
 class TimeSlot {
 private:
-    Weekday day;// from Enum
+    Weekday day;
     int hour;
 public:
-    // Constructors
+    
     TimeSlot();
     TimeSlot(Weekday day,int hour);
-    // Getters
+    
     Weekday getDay() const ;
     int getHour() const ;
-    // Setters
+   
     void setDay(Weekday day);
     void setHour(int hour);
-    // Other functions
+   
     bool isValid () const ;
     bool operator==(const TimeSlot&other) const;
     std::string toString() const;

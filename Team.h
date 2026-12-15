@@ -28,18 +28,18 @@ public:
     Team(int id = 0, const std::string& name = "", Captain* cap = nullptr, int mSize = 5);
     Team(const Team& other);
     ~Team();
-    //methods for member management and status check
+    
    bool addMember(Player* p);
    bool removeMember(Player* p);
    bool isFull() const;
    bool isMember(const Player* p) const;
-   //setters-getters
+   
    int getTeamId() const;
    std::string getTeamName() const;
    Captain* getCaptain() const;
    int getMaxSize() const;
    int getMemberCount() const;
-   //overloaded operators
+   
    Team& operator+=(Player* p);
    Team& operator-=(Player* p);
    Team& operator=(const Team& other);

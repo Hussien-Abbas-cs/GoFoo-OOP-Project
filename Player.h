@@ -17,7 +17,7 @@ class Team;
 class Player : public User
 {
 private:
-    PlayerPosition position; //inherit from enums
+    PlayerPosition position; 
     Team* currentTeam;
     int matchesBooked;
 
@@ -25,17 +25,17 @@ public:
     Player();
     Player(int userId,const std::string& name,const std::string& area,
            PlayerPosition position);
-// override methods
 
-    void displayInfo() const;//overrid
-   std::string getRole() const;//overrid
+
+    void displayInfo() const;
+   std::string getRole() const;
 
     bool hasTeam() const;
     void joinTeam(Team* team);
     void leaveTeam();
     void addMatch();
 
-//polymorphim
+
     virtual bool canBookPitch() const;
 
     PlayerPosition getPosition() const;

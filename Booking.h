@@ -18,15 +18,15 @@ class Booking
 private:
 
  int bookingId;
- Team* team;//agg
- Pitch* pitch;//agg
- TimeSlot slot;//composition
- BookingStatus status; // from enum
+ Team* team;
+ Pitch* pitch;
+ TimeSlot slot;
+ BookingStatus status; 
  static int totalBookings;
 
 public:
 Booking();
-Booking(int id,Team* team,Pitch* pitch,TimeSlot slot);//this pointer for team,pitch,slot
+Booking(int id,Team* team,Pitch* pitch,TimeSlot slot);
 double calculateTotalCost() const;
 double calculateCostPerPlayer() const;
 void cancel();
