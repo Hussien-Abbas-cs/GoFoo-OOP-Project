@@ -25,8 +25,8 @@ using namespace std;
 
 int main()
 {
-    GoFooSystem goFoo;          // capacities: 100 players, 50 pitches, 100 teams, 300 bookings
-    int registeredCount = 0;    // players/captains registered so far (IDs run 1..registeredCount)
+    GoFooSystem goFoo;         
+    int registeredCount = 0;    
     int choice = 0;
 
     do
